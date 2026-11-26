@@ -2,8 +2,8 @@ package top.speedcubing.lib.bukkit.inventory;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.chat.ComponentSerializer;
 import net.minecraft.server.v1_8_R3.NBTTagCompound;
@@ -18,7 +18,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class BookBuilder {
-    private final Set<BaseComponent[]> pages = new HashSet<>();
+    private final List<BaseComponent[]> pages = new ArrayList<>();
     private final String title;
     private final String author;
 
