@@ -24,11 +24,17 @@ import top.speedcubing.lib.utils.http.HTTPUtils;
 
 public class MojangAPI {
 
+    /**
+     * @return null if no account has this name (Mojang answers 204/404, or 400 for a malformed name)
+     */
     private static Profile t(String name, boolean call) throws IOException {
         HTTPResponse response = HTTPUtils.get("https://api.mojang.com/users/profiles/minecraft/" + name);
 
-        if (response.getResponseCode() != 200)
-            throw new APIResponseException(response.getUrl(), response.getResponseCode());
+        int code = response.getResponseCode();
+        if (code == 204 || code == 400 || code == 404)
+            return null;
+        if (code != 200)
+            throw new APIResponseException(response.getUrl(), code);
 
         JsonObject object = JsonParser.parseString(response.getData()).getAsJsonObject();
         String fixedName = object.get("name").getAsString();
