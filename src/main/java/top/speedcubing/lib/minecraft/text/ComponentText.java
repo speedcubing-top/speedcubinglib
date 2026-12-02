@@ -36,28 +36,49 @@ public class ComponentText {
 
     public ComponentText click(String s, TextClickEvent c) {
         append(s);
-        serial.append(c.b).append(c.getString());
+        serial.append(c.b).append(clean(c.getString()));
         serial.append((char) 1);
         return this;
     }
 
     public ComponentText hover(String s, TextHoverEvent h) {
         append(s);
-        serial.append(h.b).append(h.getString());
+        serial.append(h.b).append(clean(h.getString()));
         serial.append((char) 2);
         return this;
     }
 
     public ComponentText both(String s, TextClickEvent c, TextHoverEvent h) {
         append(s);
-        serial.append(c.b).append(c.getString()).append(h.b).append(h.getString());
+        serial.append(c.b).append(clean(c.getString())).append(h.b).append(clean(h.getString()));
         serial.append((char) 3);
         return this;
     }
 
     public void append(String s) {
+        s = clean(s);
         serial.append(s);
         text.append(s);
+    }
+
+    /**
+     * Characters 0-7 delimit the serialized form (see unSerialize): left in a text or an event value, they would be
+     * read back as click and hover events. They are dropped; a string without them is returned as is.
+     */
+    private static String clean(String s) {
+        if (s == null)
+            return null;
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) <= 7) {
+                StringBuilder out = new StringBuilder(s.length());
+                for (int j = 0; j < s.length(); j++) {
+                    if (s.charAt(j) > 7)
+                        out.append(s.charAt(j));
+                }
+                return out.toString();
+            }
+        }
+        return s;
     }
 
     public static ComponentText unSerialize(String serial) {
