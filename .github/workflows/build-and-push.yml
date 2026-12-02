@@ -10,6 +10,8 @@ on:
 jobs:
   build-and-push:
     uses: ./.github/workflows/build-template.yml
+    with:
+      build_only: ${{ github.event_name == 'pull_request' }}
     secrets:
       NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
       NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
