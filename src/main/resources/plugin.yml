@@ -1,3 +1,5 @@
 name: speedcubingLib
 main: top.speedcubing.lib.speedcubingLibBukkit
 version: '${build.date}'
+# Modern servers: skips Bukkit legacy Material support (and its ~100 MB DataFixer graph). 1.8 ignores the key.
+api-version: '1.13'
