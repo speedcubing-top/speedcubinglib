@@ -24,3 +24,7 @@ Java Library for general utils / bukkit / velocitypowered things
    ```
    ./target/speedcubingLib-1.0-SNAPSHOT.jar
    ```
+
+## Staging
+
+With `"environment": "staging"` in `/storage/server.json`, every `SideBar` shows `[STAGING]` in place of the `speedcubing.top` line. Without the key a server is production.
