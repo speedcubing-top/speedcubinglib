@@ -8,7 +8,7 @@ import top.speedcubing.lib.eventbus.CubingEvent;
 //EVENT of listening PlayOutPACKETS
 public class PlayOutEvent extends CubingEvent implements Cancellable {
     private boolean cancel;
-    private final Packet<?> packet;
+    private Packet<?> packet;
     private final Player player;
 
     public PlayOutEvent(Player player, Packet<?> packet) {
@@ -23,6 +23,14 @@ public class PlayOutEvent extends CubingEvent implements Cancellable {
 
     public Packet<?> getPacket() {
         return packet;
+    }
+
+    /**
+     * Sends {@code packet} to this player instead. Servers hand the same packet object to many connections, so a
+     * per-player change must go into a copy passed here, never into {@link #getPacket()} itself.
+     */
+    public void setPacket(Packet<?> packet) {
+        this.packet = packet;
     }
 
     @Override

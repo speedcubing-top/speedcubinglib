@@ -18,17 +18,18 @@ public class PacketPlayOutHandler extends ChannelOutboundHandlerAdapter {
     @Override // Out Packet
     public void write(ChannelHandlerContext channel, Object msg, ChannelPromise promise) throws Exception {
         if (msg instanceof Packet) {
-            boolean cancelled = false;
+            PlayOutEvent event = new PlayOutEvent(player, (Packet<?>) msg);
             try {
-                cancelled = ((PlayOutEvent) new PlayOutEvent(player, (Packet<?>) msg).call()).isCancelled();
+                event.call();
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            if (cancelled) {
+            if (event.isCancelled()) {
                 // drop the packet without failing the write (an empty encoder output would disconnect the player)
                 promise.trySuccess();
                 return;
             }
+            msg = event.getPacket();
         }
         super.write(channel, msg, promise);
     }
